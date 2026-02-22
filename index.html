@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Visitor Project</title>
+</head>
+<body style="text-align:center;font-family:Arial;margin-top:50px;">
+
+<h2>مشروع دراسي لتحليل بيانات الزوار</h2>
+<p>اضغط للموافقة وجمع البيانات لأغراض تعليمية</p>
+
+<button onclick="getData()" style="padding:10px 20px;">موافق</button>
+
+<div id="result" style="margin-top:20px;"></div>
+
+<script>
+function getData(){
+fetch("https://ipapi.co/json/")
+.then(response => response.json())
+.then(data => {
+document.getElementById("result").innerHTML =
+"IP: " + data.ip + "<br>" +
+"Country: " + data.country_name + "<br>" +
+"City: " + data.city + "<br>" +
+"Provider: " + data.org + "<br><br>" +
+"Device Info: " + navigator.userAgent;
+});
+}
+</script>
+
+</body>
+</html>
